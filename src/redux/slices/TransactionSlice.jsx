@@ -8,7 +8,7 @@ export const createTransaction = createAsyncThunk(
   async ({ walletId, transaction }, { rejectWithValue, dispatch }) => {
     try {
       const result = await axios.post(
-        `http://localhost:1011/transaction/addTransaction/${walletId}`,
+        `http://localhost:8084/transaction/addTransaction/${walletId}`,
         transaction
       );
       dispatch(clearErrors({}));
@@ -28,7 +28,7 @@ export const fetchOneTransaction = createAsyncThunk(
   "oneTrans",
   async ({ walletId, id }) => {
     const response = await axios.get(
-      `http://localhost:1011/transaction/getTransactionById/${walletId}/${id}`
+      `http://localhost:8084/transaction/getTransactionById/${walletId}/${id}`
     );
     return response.data;
   }
@@ -38,7 +38,7 @@ export const fetchAllTransaction = createAsyncThunk(
   async (walletId, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `http://localhost:1011/transaction/getAllTransaction/${walletId}`
+        `http://localhost:8084/transaction/getAllTransaction/${walletId}`
       ); // update API if needed
       // console.log(response.data);
       return response.data;
@@ -52,7 +52,7 @@ export const updateTransactionById = createAsyncThunk(
   "update",
   async ({walletId, id, transaction}) => {
     const response = await axios.put(
-      `http://localhost:1011/transaction/updateTransaction/${walletId}/${id}`,
+      `http://localhost:8084/transaction/updateTransaction/${walletId}/${id}`,
       transaction
     );
     return response.data;
@@ -64,7 +64,7 @@ export const deleteTransaction = createAsyncThunk(
   async ({ walletId, transId }, { rejectWithValue }) => {
     try {
       await axios.delete(
-        `http://localhost:1011/transaction/deleteTransactionById/${walletId}/${transId}`
+        `http://localhost:8084/transaction/deleteTransactionById/${walletId}/${transId}`
       );
       return transId;
     } catch (error) {

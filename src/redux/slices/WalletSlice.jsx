@@ -10,7 +10,7 @@ export const createWallet = createAsyncThunk(
   async (walletData, { rejectWithValue, dispatch }) => {
     try {
       const result = await axios.post(
-        "http://localhost:1011/wallet/add",
+        "http://localhost:8084/wallet/add",
         walletData
       );
       dispatch(clearErrors({}));
@@ -30,7 +30,7 @@ export const createWalletForUser = createAsyncThunk(
   async ({ userId, walletData }, { rejectWithValue, dispatch }) => {
     try {
       const response = await axios.post(
-        `http://localhost:1011/wallet/addWalletUser/${userId}`,
+        `http://localhost:8084/wallet/addWalletUser/${userId}`,
         walletData
       );
       dispatch(clearErrors({}));
@@ -51,7 +51,7 @@ export const fetchOneWallet = createAsyncThunk(
   "wallet/fetchOne",
   async (walletId) => {
     const response = await axios.get(
-      `http://localhost:1011/wallet/getById/${walletId}`
+      `http://localhost:8084/wallet/getById/${walletId}`
     );
     return response.data;
   }
@@ -61,7 +61,7 @@ export const fetchAllWallets = createAsyncThunk(
   "wallet/fetchWallets",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get("http://localhost:1011/wallet/getAll"); // update API if needed
+      const response = await axios.get("http://localhost:8084/wallet/getAll"); // update API if needed
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response?.data || "Error fetching wallets");
@@ -74,7 +74,7 @@ export const fetchWalletsByUser = createAsyncThunk(
   async (userId, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `http://localhost:1011/wallet/getWalletsByUserId/${userId}`
+        `http://localhost:8084/wallet/getWalletsByUserId/${userId}`
       );
       return response.data;
     } catch (error) {
@@ -87,7 +87,7 @@ export const updateWallet = createAsyncThunk(
   "wallet/update",
   async (walletData) => {
     const response = await axios.put(
-      `http://localhost:1011/wallet/update/${walletData.id}`,
+      `http://localhost:8084/wallet/update/${walletData.id}`,
       walletData
     );
     return response.data;
@@ -98,7 +98,7 @@ export const deleteWalletById = createAsyncThunk(
   "wallet/delete",
   async (id, { rejectWithValue }) => {
     try {
-      await axios.delete(`http://localhost:1011/wallet/deleteById/${id}`);
+      await axios.delete(`http://localhost:8084/wallet/deleteById/${id}`);
       return id;
     } catch (err) {
       return rejectWithValue(err.response?.data || "Delete failed");

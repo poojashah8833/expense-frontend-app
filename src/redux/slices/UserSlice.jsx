@@ -5,7 +5,7 @@ export const insertUser = createAsyncThunk(
   "createUser",
   async (user, { rejectWithValue }) => {
     try {
-      const response = await axios.post("http://localhost:1011/user/add", user);
+      const response = await axios.post("http://localhost:8084/user/add", user);
       return response.data;
     } catch (err) {
       const errorPayload = err.response?.data || {
@@ -19,7 +19,7 @@ export const getUserByEmail = createAsyncThunk(
   "getUser",
   async (email, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`http://localhost:1011/user/${email}`);
+      const response = await axios.get(`http://localhost:8084/user/${email}`);
       return response.data; //
     } catch (err) {
       const errorPayload = err.response?.data || {
@@ -35,7 +35,7 @@ export const getUserById = createAsyncThunk(
   "getUserById",
   async (id, { rejectWithValue }) => {
     try {
-      const response = await axios.get(`http://localhost:1011/user/id/${id}`);
+      const response = await axios.get(`http://localhost:8084/user/id/${id}`);
       return response.data; //
     } catch (err) {
       const errorPayload = err.response?.data || {
@@ -50,7 +50,7 @@ export const getUserByWalletId = createAsyncThunk(
   async (walletId, { rejectWithValue }) => {
     try {
       const response = await axios.get(
-        `http://localhost:1011/wallet/getUserIdFromWallet/${walletId}`
+        `http://localhost:8084/wallet/getUserIdFromWallet/${walletId}`
       );
       return response.data; //
     } catch (err) {
@@ -67,7 +67,7 @@ export const getAllUser = createAsyncThunk(
   "allUser",
   async ({ rejectWithValue }) => {
     try {
-      const response = await axios.get(`http://localhost:1011/user/getAll`);
+      const response = await axios.get(`http://localhost:8084/user/getAll`);
       return response.data;
     } catch (err) {
       const errorPayload = err.response?.data || {
@@ -81,7 +81,7 @@ export const deleteUserById = createAsyncThunk(
   "delete/user",
   async (userId) => {
     try {
-      await axios.delete(`http://localhost:1011/user/${userId}`);
+      await axios.delete(`http://localhost:8084/user/${userId}`);
       return userId;
     } catch (err) {
       console.log(err);
